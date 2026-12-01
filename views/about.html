@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="UTF-8">
+    <title>Acerca de</title>
+    <meta name="author" content="edgarcano (https://github.com/OdinoCano)" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <!-- Bootstrap CSS -->
+    <link href="/styles/bootstrap.5.3.6.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="/styles/bootstrap-icons.1.13.1.min.css">
+    <!-- Estilo personalizado -->
+    <link href="/styles/general.css" rel="stylesheet">
+    <link href="/styles/main.css" rel="stylesheet">
+    <!-- jQuery -->
+    <script src="/scripts/jquery-3.7.1.min.js"></script>
+    <script src="/scripts/general.js"></script>
+    <script src="/scripts/bootstrap.bundle.5.3.6.min.js"></script>
+    <script src="/scripts/lottie-web.5.13.0.min.js"></script>
+    <script src="/scripts/menu.js"></script>
+    <script src="/scripts/about.js"></script>
+  </head>
+  <body>
+    <div class="container-fluid">
+      <div class="row flex-nowrap">
+        <!-- Sidebar -->
+        <div id="menu-container" class="col-sm-auto sticky-top"></div>
+        <!-- Main content -->
+        <main class="col ms-sm-auto mt-3">
+          <h1 id="about_title" class="card-title mb-1"></h1>
+          <p id="about_version" class="text-muted small"></p>
+
+          <div class="d-flex flex-wrap gap-2 mb-3">
+            <a href="comments.html" id="about_comments" class="btn btn-outline-primary btn-sm"></a>
+            <a href="donate.html" id="about_donate" class="btn btn-warning btn-sm"></a>
+            <button type="button" id="about_check" class="btn btn-outline-secondary btn-sm"></button>
+          </div>
+          <div id="about_status" class="alert py-1 px-2 small d-none" role="status" aria-live="polite"></div>
+
+          <div class="card">
+            <div class="card-body">
+              <h2 id="about_tnc_title" class="h6"></h2>
+              <p id="about_tnc_description" class="small text-muted"></p>
+              <div id="about_terms" class="about-terms"></div>
+            </div>
+          </div>
+        </main>
+      </div>
+    </div>
+  </body>
+</html>

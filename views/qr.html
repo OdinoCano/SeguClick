@@ -24,9 +24,9 @@
         <main class="col ms-sm-auto mt-3">
           <h1 id="title_qr" class="card-title mb-4"></h1>
           <div class="row">
-            <div class="col-md-6 d-flex flex-column align-items-center justify-content-center qr-code-container mb-3">
+            <div class="col-md-6 d-flex flex-column align-items-center justify-content-start qr-code-container mb-3">
               <div class="qr-code" id="qr-code-generated"><canvas width="300" height="300"></canvas></div>
-              <div class="qr-download-group mt-3 d-flex align-items-center w-100">
+              <div class="qr-download-group mt-3 d-flex flex-wrap align-items-center w-100">
                 <div class="col-6 d-flex flex-column align-items-center">
                   <button id="dl_qr" class="btn btn-success"></button>
                 </div>
@@ -35,7 +35,11 @@
                   <select class="form-select w-auto d-inline-block ms-2" id="qr-extension">
                   <option value="png" selected="">PNG</option>
                   <option value="jpeg">JPEG</option>
+                  <option value="svg">SVG</option>
                   </select>
+                </div>
+                <div class="col-12 mt-3">
+                  <button id="dl_pdf_qr" type="button" class="btn btn-outline-primary btn-sm w-100"></button>
                 </div>
               </div>
             </div>
@@ -48,6 +52,24 @@
                   </h2>
                   <div id="collapseMain" class="accordion-collapse collapse show" aria-labelledby="headingMain" data-bs-parent="#qrAccordion">
                     <div class="accordion-body">
+                      <!-- Asistente: escribir la frase y que rellene el formulario -->
+                      <div class="card mb-3" id="ai-qr-card">
+                        <div class="card-body py-2">
+                          <label id="ai_qr_label" class="form-label small mb-1" for="ai_qr_prompt"></label>
+                          <input class="form-control form-control-sm" type="text" id="ai_qr_prompt">
+                          <button class="btn btn-primary btn-sm w-100 mt-2" type="button" id="ai_qr_ask"></button>
+                          <div id="ai_qr_status" class="small mt-2 d-none"></div>
+                        </div>
+                      </div>
+                      <div class="mb-3">
+                        <label id="qr_type_label" class="form-label" for="qr-type"></label>
+                        <select class="form-select form-select-sm" id="qr-type"></select>
+                      </div>
+                      <div id="qr-preset-fields"></div>
+                      <div class="mb-3">
+                        <button type="button" id="qr_apply" class="btn btn-outline-primary btn-sm w-100"></button>
+                        <div id="qr_apply_status" class="alert py-1 px-2 mt-2 mb-0 small d-none" role="status" aria-live="polite"></div>
+                      </div>
                       <div class="mb-3">
                         <label id="data_qr" for="form-data" class="form-label"></label>
                         <textarea class="form-control" node="data" node-change-event="oninput" id="form-data" rows="2">SeguClick</textarea>
@@ -517,6 +539,17 @@
                         <label id="err_corr_lvl_qr" for="form-qr-error-correction-level" class="form-label"></label>
                         <select class="form-select" node="qrOptions.errorCorrectionLevel" id="form-qr-error-correction-level"></select>
                       </div>
+                    </div>
+                  </div>
+                </div>
+                <div class="accordion-item">
+                  <h2 class="accordion-header" id="headingHistory">
+                    <button id="history_qr" class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseHistory" aria-expanded="false" aria-controls="collapseHistory"></button>
+                  </h2>
+                  <div id="collapseHistory" class="accordion-collapse collapse" aria-labelledby="headingHistory" data-bs-parent="#qrAccordion">
+                    <div class="accordion-body">
+                      <ul id="qr-history" class="list-unstyled mb-2"></ul>
+                      <button id="qr_history_clear" type="button" class="btn btn-outline-secondary btn-sm w-100"></button>
                     </div>
                   </div>
                 </div>

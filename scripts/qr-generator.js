@@ -1,10 +1,15 @@
 $(document).ready(async function () {
   const scripts = [
+    "/scripts/qr-payload.js",
+    "/scripts/qr-presets.js",
+    "/scripts/ai-qr.js",
     "/scripts/bootstrap.bundle.5.3.6.min.js",
     "/scripts/lottie-web.5.13.0.min.js",
     "/scripts/menu.js",
     "/scripts/qr-code-styling.1.9.2.js",
-    "/scripts/qr-border-plugin.0.1.1.js"
+    "/scripts/qr-border-plugin.0.1.1.js",
+    "/scripts/jspdf.umd.3.0.1.min.js",
+    "/scripts/qr-history.js"
   ];
 
   scripts.forEach(src => {
@@ -32,6 +37,17 @@ $(document).ready(async function () {
 
   await waitForQRCode();
   await waitForQRBorderPlugin();
+
+  // Formulario por tipo de QR (WiFi, contacto, evento...) y asistente con IA integrada
+  QRPresets.init();
+  QRAI.attach();
+  QRHistory.init({
+    list: "#qr-history",
+    clear: "#qr_history_clear",
+    onUse: function (data) {
+      $("#form-data").val(data).trigger("input");
+    }
+  });
 
   // Set the license key for QR Border Plugin (replace with your actual key)
   //if (window.QRBorderPlugin && window.QRBorderPlugin.setKey) {
@@ -586,6 +602,7 @@ $(document).ready(async function () {
           extension: extension,
           name: fileName
         });
+        QRHistory.add($("#form-data").val());
       } else {
         showError("Primero debe generar un código QR");
       }
@@ -593,6 +610,58 @@ $(document).ready(async function () {
       showError("Error al descargar el código QR");
     }
   });
+
+  function blobToDataURL(blob) {
+    return new Promise(function (resolve, reject) {
+      const reader = new FileReader();
+      reader.onload = function (event) { resolve(String(event.target.result)); };
+      reader.onerror = reject;
+      reader.readAsDataURL(blob);
+    });
+  }
+
+  /* Hoja A4 con 15 copias del QR para imprimir y recortar. */
+  async function downloadPdfSheet() {
+    const jsPDFCtor = window.jspdf && window.jspdf.jsPDF;
+    if (!jsPDFCtor) {
+      showError("No se pudo cargar el generador de PDF");
+      return;
+    }
+    if (!qrCode) {
+      showError("Primero debe generar un código QR");
+      return;
+    }
+
+    try {
+      showLoading(true);
+      const blob = await qrCode.getRawData("png");
+      if (!blob) throw new Error("sin imagen");
+
+      const image = await blobToDataURL(blob);
+      const pdf = new jsPDFCtor({ unit: "mm", format: "a4" });
+      const columns = 3;
+      const rows = 5;
+      const cellWidth = 210 / columns;
+      const cellHeight = 297 / rows;
+      const size = Math.min(cellWidth, cellHeight) - 12;
+
+      for (let row = 0; row < rows; row += 1) {
+        for (let column = 0; column < columns; column += 1) {
+          const x = column * cellWidth + (cellWidth - size) / 2;
+          const y = row * cellHeight + (cellHeight - size) / 2;
+          pdf.addImage(image, "PNG", x, y, size, size);
+        }
+      }
+
+      pdf.save("qr-etiquetas.pdf");
+    } catch (error) {
+      showError(`No se pudo crear el PDF: ${error.message}`);
+    } finally {
+      showLoading(false);
+    }
+  }
+
+  $("#dl_pdf_qr").on("click", downloadPdfSheet);
 
   // Cancelar imagen
   $("#btn_canc_qr").on("click", function () {
@@ -691,7 +760,7 @@ $(document).ready(async function () {
     .append('<option value="H">' + (i18nUtils.getText("high") || "High") + '</option>');
 
   [
-    "title_qr","dl_qr","ext_qr","main_options_qr","data_qr",
+    "title_qr","dl_qr","ext_qr","dl_pdf_qr","history_qr","qr_history_clear","main_options_qr","data_qr",
     "image_file_qr","btn_canc_qr","width_qr","height_qr","margin_qr",
     "shape_qr","border_options_qr","enb_bdr_qr","bdr_thk_qr","bdr_rd_qr",
     "inner_bdr_thk_qr","inner_bdr_col_qr","outr_bdr_thk_qr","outr_bdr_col_qr","en_top_deco_qr",

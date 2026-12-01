@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="UTF-8">
+    <title>Renovaciones</title>
+    <meta name="author" content="edgarcano (https://github.com/OdinoCano)" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <!-- Bootstrap CSS -->
+    <link href="/styles/bootstrap.5.3.6.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="/styles/bootstrap-icons.1.13.1.min.css">
+    <!-- Estilo personalizado -->
+    <link href="/styles/general.css" rel="stylesheet">
+    <link href="/styles/main.css" rel="stylesheet">
+    <!-- jQuery -->
+    <script src="/scripts/jquery-3.7.1.min.js"></script>
+    <script src="/scripts/general.js"></script>
+    <script src="/scripts/bootstrap.bundle.5.3.6.min.js"></script>
+    <script src="/scripts/lottie-web.5.13.0.min.js"></script>
+    <script src="/scripts/menu.js"></script>
+    <script src="/scripts/policies.js"></script>
+    <script src="/scripts/reminders.js"></script>
+  </head>
+  <body>
+    <div class="container-fluid">
+      <div class="row flex-nowrap">
+        <!-- Sidebar -->
+        <div id="menu-container" class="col-sm-auto sticky-top"></div>
+        <!-- Main content -->
+        <main class="col ms-sm-auto mt-3">
+          <h1 id="reminders_title" class="card-title mb-1"></h1>
+          <p id="reminders_subtitle" class="text-muted small mb-3"></p>
+
+          <div class="row">
+            <div class="col-md-5 mb-3">
+              <div class="card mb-2">
+                <div class="card-body">
+                  <h2 id="policy_form_title" class="h6"></h2>
+                  <div class="row g-2">
+                    <div class="col-12">
+                      <label id="policy_client_label" class="form-label small mb-1" for="policy_client"></label>
+                      <input id="policy_client" class="form-control form-control-sm" type="text">
+                    </div>
+                    <div class="col-12">
+                      <label id="policy_phone_label" class="form-label small mb-1" for="policy_phone"></label>
+                      <input id="policy_phone" class="form-control form-control-sm" type="tel">
+                    </div>
+                    <div class="col-6">
+                      <label id="policy_branch_label" class="form-label small mb-1" for="policy_branch"></label>
+                      <select id="policy_branch" class="form-select form-select-sm"></select>
+                    </div>
+                    <div class="col-6">
+                      <label id="policy_due_label" class="form-label small mb-1" for="policy_due"></label>
+                      <input id="policy_due" class="form-control form-control-sm" type="date">
+                    </div>
+                    <div class="col-7">
+                      <label id="policy_carrier_label" class="form-label small mb-1" for="policy_carrier"></label>
+                      <input id="policy_carrier" class="form-control form-control-sm" type="text">
+                    </div>
+                    <div class="col-5">
+                      <label id="policy_premium_label" class="form-label small mb-1" for="policy_premium"></label>
+                      <input id="policy_premium" class="form-control form-control-sm" type="number" min="0" step="0.01">
+                    </div>
+                    <div class="col-12">
+                      <label id="policy_number_label" class="form-label small mb-1" for="policy_number"></label>
+                      <input id="policy_number" class="form-control form-control-sm" type="text">
+                    </div>
+                    <div class="col-12 d-flex gap-2">
+                      <button id="policy_save" type="button" class="btn btn-outline-primary btn-sm flex-grow-1"></button>
+                      <button id="policy_cancel" type="button" class="btn btn-outline-secondary btn-sm d-none"></button>
+                    </div>
+                  </div>
+                  <div id="policy_status" class="alert py-1 px-2 small d-none mt-2" role="status" aria-live="polite"></div>
+                </div>
+              </div>
+
+              <div class="card mb-2">
+                <div class="card-body">
+                  <div class="d-flex flex-wrap gap-2">
+                    <button id="policies_import" type="button" class="btn btn-outline-secondary btn-sm"></button>
+                    <button id="policies_export" type="button" class="btn btn-outline-secondary btn-sm"></button>
+                  </div>
+                  <input id="policies_file" type="file" accept=".csv,text/csv" class="d-none">
+                  <small id="policies_hint" class="text-muted d-block mt-2"></small>
+                </div>
+              </div>
+
+              <div class="card">
+                <div class="card-body">
+                  <h2 id="templates_title" class="h6"></h2>
+                  <small id="templates_hint" class="text-muted d-block mb-2"></small>
+                  <label id="templates_renew" class="form-label small mb-1" for="template_renew"></label>
+                  <textarea id="template_renew" class="form-control form-control-sm mb-2" rows="3"></textarea>
+                  <label id="templates_pay" class="form-label small mb-1" for="template_pay"></label>
+                  <textarea id="template_pay" class="form-control form-control-sm mb-2" rows="3"></textarea>
+                  <div class="d-flex gap-2">
+                    <button id="templates_save" type="button" class="btn btn-outline-primary btn-sm flex-grow-1"></button>
+                    <button id="templates_reset" type="button" class="btn btn-outline-secondary btn-sm"></button>
+                  </div>
+                  <div id="templates_status" class="alert py-1 px-2 small d-none mt-2" role="status" aria-live="polite"></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="col-md-7 mb-3">
+              <div class="card h-100">
+                <div class="card-body">
+                  <h2 id="policies_title" class="h6"></h2>
+                  <p id="policies_summary" class="small text-muted"></p>
+                  <ul id="policies_list" class="list-unstyled mb-0"></ul>
+                </div>
+              </div>
+            </div>
+          </div>
+        </main>
+      </div>
+    </div>
+  </body>
+</html>

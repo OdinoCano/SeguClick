@@ -9,8 +9,11 @@ $(document).ready(function() {
     { id: 'qr_ico', path: '/json/qr.json' },
     { id: 'pc_ico', path: '/json/pc.json' },
     { id: 'watermark_ico', path: '/json/watermark.json' },
-    { id: 'comments_ico', path: '/json/comments.json' },
-    { id: 'donate_ico', path: '/json/donate.json' }
+    { id: 'card_ico', path: '/json/card.json' },
+    { id: 'scan_ico', path: '/json/scan.json' },
+    { id: 'files_ico', path: '/json/files.json' },
+    { id: 'reminders_ico', path: '/json/reminders.json' },
+    { id: 'about_ico', path: '/json/about.json' }
   ];
 
   // Función para crear animación
@@ -50,6 +53,12 @@ $(document).ready(function() {
     .done(function(data) {
       $menuContainer.html(data);
       animationConfigs.forEach(createAnimation);
+      // Títulos traducidos del menú (tooltips)
+      $menuContainer.find('a[data-title-key]').each(function () {
+        const $link = $(this);
+        const text = chrome.i18n.getMessage($link.attr('data-title-key'));
+        if (text) $link.attr('title', text);
+      });
       // Resaltar botón activo según la URL
       const currentPage = location.pathname.split("/").pop();
       $('#menu-container a.nav-link').each(function () {

@@ -2,7 +2,7 @@
 <html>
   <head>
     <meta charset="UTF-8">
-    <title>Terms&Conditions</title>
+    <title>SeguClick</title>
     <meta name="author" content="edgarcano (https://github.com/OdinoCano)" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <!-- Bootstrap CSS -->
@@ -14,30 +14,85 @@
     <!-- jQuery -->
     <script src="/scripts/jquery-3.7.1.min.js"></script>
     <script src="/scripts/general.js"></script>
-    <script src="/scripts/popup.js"></script>
+    <script src="/scripts/qr-payload.js"></script>
+    <script src="/scripts/qr-code-styling.1.9.2.js"></script>
+    <script src="/scripts/card-store.js"></script>
+    <script src="/scripts/policies.js"></script>
+    <script src="/scripts/home.js"></script>
   </head>
-  <body>
-    <div class="container-fluid">
-      <div class="row flex-nowrap">
-        <!-- Main content -->
-        <main class="col ms-sm-auto my-3">
-          <h1 id="title_tnc"><i class="bi bi-files"></i> </h1>
-          <div class="card-body" style="max-height: 300px; overflow-y: auto;">
-            <p id="description_tnc"></p>
-            <hr>
-            <div id="terms_content"></div>
-          </div>
-          <form>
-            <div class="form-check mb-3">
-              <input class="form-check-input" type="checkbox" value="" id="accept_terms" required>
-              <label id="cb_accept_terms" class="form-check-label" for="accept_terms"></label>
+  <body class="home-body">
+    <main class="container-fluid p-3">
+      <header class="d-flex align-items-start justify-content-between mb-3">
+        <div>
+          <h1 class="h5 mb-0">SeguClick</h1>
+          <small id="home_tagline" class="text-muted"></small>
+          <span id="home_version" class="text-muted small ms-1"></span>
+        </div>
+        <a class="btn btn-sm btn-outline-secondary" href="about.html" id="home_about"></a>
+      </header>
+
+      <div class="row g-3">
+        <section class="col-5">
+          <div class="card mb-2">
+            <div class="card-body d-flex flex-column align-items-center text-center">
+              <h2 id="home_card_title" class="h6"></h2>
+              <div id="home-card-qr" class="home-qr my-2"></div>
+              <p id="home_card_empty" class="small text-muted mb-2 d-none"></p>
+              <p id="home_card_hint" class="small text-muted px-2 d-none"></p>
+              <div class="d-grid gap-2 w-100 mt-auto">
+                <button id="home_card_download" type="button" class="btn btn-success btn-sm d-none"></button>
+                <a href="card.html" target="_blank" rel="noopener" id="home_card_edit" class="btn btn-outline-secondary btn-sm"></a>
+              </div>
             </div>
-            <button id="terms_form" type="submit" class="btn btn-primary"></button>
-          </form>
-        </main>
+          </div>
+
+          <div id="home-renewals-block" class="card d-none">
+            <div class="card-body py-1">
+              <div class="d-flex justify-content-between align-items-center">
+                <h2 id="home_renewals" class="home-group mb-0"></h2>
+                <a href="reminders.html" target="_blank" rel="noopener" id="home_renewals_all" class="small"></a>
+              </div>
+              <ul id="home-renewals" class="list-unstyled small mb-0 mt-1"></ul>
+            </div>
+          </div>
+        </section>
+
+        <section class="col-7">
+          <div class="card mb-2">
+            <div class="card-body py-1">
+              <h2 id="home_group_qr" class="home-group"></h2>
+              <div class="d-flex flex-wrap gap-2">
+                <a href="qr.html" target="_blank" rel="noopener" id="home_qr" class="btn btn-sm btn-outline-primary"></a>
+                <a href="card.html" target="_blank" rel="noopener" id="home_card" class="btn btn-sm btn-outline-primary"></a>
+                <a href="scan.html" target="_blank" rel="noopener" id="home_scan" class="btn btn-sm btn-outline-primary"></a>
+              </div>
+            </div>
+          </div>
+
+          <div class="card mb-2">
+            <div class="card-body py-1">
+              <h2 id="home_group_insurance" class="home-group"></h2>
+              <div class="d-flex flex-wrap gap-2">
+                <a href="utr.html" target="_blank" rel="noopener" id="home_rfc" class="btn btn-sm btn-outline-primary"></a>
+                <a href="pc.html" target="_blank" rel="noopener" id="home_cp" class="btn btn-sm btn-outline-primary"></a>
+                <a href="reminders.html" target="_blank" rel="noopener" id="home_reminders" class="btn btn-sm btn-outline-primary"></a>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-body py-1">
+              <h2 id="home_group_docs" class="home-group"></h2>
+              <div class="d-flex flex-wrap gap-2">
+                <a href="files.html" target="_blank" rel="noopener" id="home_files" class="btn btn-sm btn-outline-primary"></a>
+                <a href="img2pdf.html" target="_blank" rel="noopener" id="home_pdf" class="btn btn-sm btn-outline-primary"></a>
+                <a href="watermark.html" target="_blank" rel="noopener" id="home_wmk" class="btn btn-sm btn-outline-primary"></a>
+              </div>
+            </div>
+          </div>
+        </section>
       </div>
-    </div>
-    <!-- Scripts -->
-    <script src="/scripts/terms&conditions.js"></script>
+
+    </main>
   </body>
 </html>

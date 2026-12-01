@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="UTF-8">
+    <title>Expediente</title>
+    <meta name="author" content="edgarcano (https://github.com/OdinoCano)" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <!-- Bootstrap CSS -->
+    <link href="/styles/bootstrap.5.3.6.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="/styles/bootstrap-icons.1.13.1.min.css">
+    <!-- Estilo personalizado -->
+    <link href="/styles/general.css" rel="stylesheet">
+    <link href="/styles/main.css" rel="stylesheet">
+    <!-- jQuery -->
+    <script src="/scripts/jquery-3.7.1.min.js"></script>
+    <script src="/scripts/general.js"></script>
+    <script src="/scripts/bootstrap.bundle.5.3.6.min.js"></script>
+    <script src="/scripts/lottie-web.5.13.0.min.js"></script>
+    <script src="/scripts/menu.js"></script>
+    <script src="/scripts/pdf-lib.1.17.1.min.js"></script>
+    <script src="/scripts/files.js"></script>
+  </head>
+  <body>
+    <div class="container-fluid">
+      <div class="row flex-nowrap">
+        <!-- Sidebar -->
+        <div id="menu-container" class="col-sm-auto sticky-top"></div>
+        <!-- Main content -->
+        <main class="col ms-sm-auto mt-3">
+          <h1 id="files_title" class="card-title mb-1"></h1>
+          <p id="files_subtitle" class="text-muted small mb-3"></p>
+          <div class="row">
+            <div class="col-md-7 mb-3">
+              <div class="card mb-2">
+                <div class="card-body">
+                  <div id="files-drop" class="files-drop text-center">
+                    <i class="bi bi-folder2-open files-drop-icon"></i>
+                    <p id="files_drop_text" class="small mb-2"></p>
+                    <input id="files_input" type="file" accept="application/pdf" multiple class="form-control form-control-sm">
+                  </div>
+                  <div id="files_status" class="alert py-1 px-2 small d-none mt-2" role="status" aria-live="polite"></div>
+                </div>
+              </div>
+              <div class="card">
+                <div class="card-body">
+                  <h2 id="files_list_title" class="h6"></h2>
+                  <ul id="files_list" class="list-unstyled mb-2"></ul>
+                  <div class="d-flex flex-wrap gap-2">
+                    <button id="files_merge" type="button" class="btn btn-outline-primary btn-sm"></button>
+                    <button id="files_optimize" type="button" class="btn btn-outline-primary btn-sm"></button>
+                    <button id="files_dedup" type="button" class="btn btn-outline-secondary btn-sm"></button>
+                    <button id="files_clear" type="button" class="btn btn-outline-secondary btn-sm"></button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="col-md-5 mb-3">
+              <div class="card mb-2">
+                <div class="card-body">
+                  <h2 id="files_rename_title" class="h6"></h2>
+                  <div class="row g-2">
+                    <div class="col-12">
+                      <label id="files_client_label" class="form-label small mb-1" for="files_client"></label>
+                      <input id="files_client" class="form-control form-control-sm" type="text">
+                    </div>
+                    <div class="col-7">
+                      <label id="files_type_label" class="form-label small mb-1" for="files_type"></label>
+                      <select id="files_type" class="form-select form-select-sm"></select>
+                    </div>
+                    <div class="col-5">
+                      <label id="files_date_label" class="form-label small mb-1" for="files_date"></label>
+                      <input id="files_date" class="form-control form-control-sm" type="date">
+                    </div>
+                    <div class="col-12">
+                      <button id="files_rename" type="button" class="btn btn-outline-primary btn-sm w-100"></button>
+                      <small id="files_rename_hint" class="text-muted d-block mt-1"></small>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="card mb-2">
+                <div class="card-body">
+                  <h2 id="files_sign_title" class="h6"></h2>
+                  <label id="files_sign_pick" class="form-label small mb-1" for="files_sign_input"></label>
+                  <input id="files_sign_input" class="form-control form-control-sm" type="file" accept="image/png,image/jpeg">
+                  <div class="row g-2 mt-1">
+                    <div class="col-7">
+                      <label id="files_sign_page_label" class="form-label small mb-1" for="files_sign_page"></label>
+                      <select id="files_sign_page" class="form-select form-select-sm">
+                        <option value="last"></option>
+                        <option value="all"></option>
+                      </select>
+                    </div>
+                    <div class="col-5">
+                      <label id="files_sign_size_label" class="form-label small mb-1" for="files_sign_size"></label>
+                      <input id="files_sign_size" class="form-range" type="range" min="10" max="60" step="5" value="30">
+                    </div>
+                    <div class="col-12">
+                      <button id="files_sign" type="button" class="btn btn-outline-primary btn-sm w-100"></button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="card">
+                <div class="card-body">
+                  <h2 id="files_check_title" class="h6"></h2>
+                  <select id="files_check_type" class="form-select form-select-sm mb-2"></select>
+                  <ul id="files_check_list" class="list-unstyled small mb-2"></ul>
+                  <small id="files_check_progress" class="text-muted d-block mb-2"></small>
+                  <button id="files_check_copy" type="button" class="btn btn-outline-secondary btn-sm w-100"></button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </main>
+      </div>
+    </div>
+  </body>
+</html>

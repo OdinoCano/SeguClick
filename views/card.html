@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="UTF-8">
+    <title>Mi tarjeta</title>
+    <meta name="author" content="edgarcano (https://github.com/OdinoCano)" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <!-- Bootstrap CSS -->
+    <link href="/styles/bootstrap.5.3.6.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="/styles/bootstrap-icons.1.13.1.min.css">
+    <!-- Estilo personalizado -->
+    <link href="/styles/general.css" rel="stylesheet">
+    <link href="/styles/main.css" rel="stylesheet">
+    <!-- jQuery -->
+    <script src="/scripts/jquery-3.7.1.min.js"></script>
+    <script src="/scripts/general.js"></script>
+    <script src="/scripts/bootstrap.bundle.5.3.6.min.js"></script>
+    <script src="/scripts/lottie-web.5.13.0.min.js"></script>
+    <script src="/scripts/menu.js"></script>
+    <script src="/scripts/qr-payload.js"></script>
+    <script src="/scripts/qr-code-styling.1.9.2.js"></script>
+    <script src="/scripts/card-store.js"></script>
+    <script src="/scripts/card.js"></script>
+  </head>
+  <body>
+    <div class="container-fluid">
+      <div class="row flex-nowrap">
+        <!-- Sidebar -->
+        <div id="menu-container" class="col-sm-auto sticky-top"></div>
+        <!-- Main content -->
+        <main class="col ms-sm-auto mt-3">
+          <h1 id="card_title" class="card-title mb-1"></h1>
+          <p id="card_subtitle" class="text-muted small mb-3"></p>
+          <div class="row">
+            <form class="col-md-6 mb-3" id="card-form">
+              <div id="card-fields"></div>
+              <button type="submit" id="card_save" class="btn btn-primary btn-sm w-100 mt-2"></button>
+              <p id="card_storage_hint" class="small text-muted mt-3 mb-0"></p>
+            </form>
+            <div class="col-md-6 mb-3">
+              <div class="card mb-2">
+                <div class="card-body d-flex flex-column align-items-center text-center">
+                  <h2 id="card_preview_title" class="h6"></h2>
+                  <div id="card-qr" class="my-2"></div>
+                  <div id="card_status" class="alert py-1 px-2 small d-none w-100" role="status" aria-live="polite"></div>
+                  <div class="d-grid gap-2 w-100 mt-2">
+                    <button type="button" class="btn btn-success btn-sm" id="card_download"></button>
+                    <button type="button" class="btn btn-outline-secondary btn-sm" id="card_whatsapp"></button>
+                  </div>
+                </div>
+              </div>
+              <div class="card">
+                <div class="card-body">
+                  <h2 id="card_design_title" class="h6"></h2>
+                  <div class="row g-2">
+                    <div class="col-7">
+                      <label id="card_style_label" class="form-label small mb-1" for="card_style"></label>
+                      <select id="card_style" class="form-select form-select-sm"></select>
+                    </div>
+                    <div class="col-5">
+                      <label id="card_color_label" class="form-label small mb-1" for="card_color"></label>
+                      <input id="card_color" type="color" class="form-control form-control-sm form-control-color w-100">
+                    </div>
+                    <div class="col-12">
+                      <label id="card_logo_label" class="form-label small mb-1" for="card_logo"></label>
+                      <input id="card_logo" type="file" accept="image/png,image/jpeg,image/webp" class="form-control form-control-sm">
+                      <small id="card_logo_hint" class="text-muted d-block mt-1"></small>
+                      <button type="button" id="card_logo_remove" class="btn btn-outline-secondary btn-sm mt-2 d-none"></button>
+                    </div>
+                    <div class="col-12">
+                      <button type="button" id="card_open_generator" class="btn btn-outline-primary btn-sm w-100"></button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </main>
+      </div>
+    </div>
+  </body>
+</html>
